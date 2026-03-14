@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KATZ APK MAKER PRO — Complete Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=DM+Mono:wght@400&family=Syne:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=DM+Mono:wght@400&family=Syne:wght@600;700&display=swap"></noscript>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#07080c;--ink2:#0d0f17;--ink3:#13161f;--ink4:#191d28;
+  --line:#222636;--line2:#2a2f42;
+  --volt:#c6ff00;--volt2:#a8e000;
+  --volt-glow:rgba(198,255,0,.2);--volt-faint:rgba(198,255,0,.06);
+  --cyan:#00e5ff;--red:#ff3b5c;--amber:#ffb800;--green:#00e676;--purple:#b47ffe;
+  --muted:#404660;--muted2:#6b7594;--text:#d8dff0;--text2:#9aa3c0;
+  --mono:'DM Mono',monospace;--sans:'Syne',sans-serif;--display:'Unbounded',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);overflow-x:hidden;}
+
+
+/* ── STICKY NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(7,8,12,.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--line);padding:14px 40px;
+  display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:var(--display);font-size:.78rem;font-weight:900;color:#fff;
+  display:flex;align-items:center;gap:10px;letter-spacing:-.5px;}
+.nav-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--volt2),var(--volt));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  box-shadow:0 0 16px var(--volt-glow);}
+.nav-pill{font-family:var(--mono);font-size:.55rem;background:rgba(198,255,0,.07);
+  border:1px solid rgba(198,255,0,.18);color:var(--volt);padding:4px 12px;border-radius:6px;
+  letter-spacing:.5px;}
+
+/* ── LAYOUT ── */
+.page{max-width:900px;margin:0 auto;padding:0 28px 120px;position:relative;z-index:1;}
+
+/* ── HERO ── */
+.hero{padding:72px 0 64px;text-align:center;position:relative;}
+.hero::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  width:700px;height:400px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(198,255,0,.07) 0%,transparent 65%);pointer-events:none;}
+.hero-eyebrow{font-family:var(--mono);font-size:.6rem;color:var(--volt);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:40px;height:1px;background:var(--volt);opacity:.4;}
+.hero h1{font-family:var(--display);font-size:clamp(2.4rem,7vw,4.8rem);font-weight:900;
+  color:#fff;line-height:.95;letter-spacing:-3px;margin-bottom:20px;}
+.hero h1 em{color:var(--volt);font-style:normal;}
+.hero-sub{font-family:var(--mono);font-size:.72rem;color:var(--muted2);line-height:1.95;max-width:600px;margin:0 auto;}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:56px 0;}
+
+/* ── SECTION HEADER ── */
+.sec-header{display:flex;align-items:center;gap:16px;margin-bottom:36px;}
+.sec-num{font-family:var(--display);font-size:.58rem;font-weight:700;color:var(--volt);
+  background:rgba(198,255,0,.08);border:1px solid rgba(198,255,0,.2);
+  border-radius:6px;padding:4px 10px;white-space:nowrap;}
+.sec-title{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:900;
+  color:#fff;letter-spacing:-1px;line-height:1;}
+.sec-title span{color:var(--volt);}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);}
+
+/* ── CARD ── */
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;
+  padding:28px 28px;margin-bottom:12px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--volt),transparent);opacity:0;transition:opacity .3s;}
+.card:hover::before{opacity:1;}
+.card-accent-cyan::before{background:linear-gradient(90deg,var(--cyan),transparent);}
+.card-accent-amber::before{background:linear-gradient(90deg,var(--amber),transparent);}
+.card-accent-green::before{background:linear-gradient(90deg,var(--green),transparent);}
+.card-accent-purple::before{background:linear-gradient(90deg,var(--purple),transparent);}
+.card-accent-red::before{background:linear-gradient(90deg,var(--red),transparent);}
+
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.card-icon{font-size:1.5rem;flex-shrink:0;}
+.card-label{font-family:var(--mono);font-size:.57rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:3px;}
+.card-name{font-family:var(--display);font-size:.9rem;font-weight:700;color:#fff;letter-spacing:-.3px;}
+.card-desc{font-family:var(--mono);font-size:.67rem;color:var(--muted2);line-height:1.95;}
+.card-desc strong{color:var(--text);font-weight:500;}
+.card-desc code{background:var(--ink4);border-radius:4px;padding:1px 6px;color:var(--cyan);font-size:.62rem;}
+
+/* ── FIELD ROW ── */
+.field-list{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.field-row{display:grid;grid-template-columns:180px 1fr;border-bottom:1px solid var(--line);}
+.field-row:last-child{border-bottom:none;}
+.field-key{background:var(--ink3);padding:13px 16px;font-family:var(--mono);font-size:.62rem;
+  color:var(--muted2);border-right:1px solid var(--line);display:flex;align-items:flex-start;
+  padding-top:15px;font-weight:500;}
+.field-key .req{color:var(--red);margin-left:4px;font-size:.7rem;}
+.field-val{padding:13px 16px;font-family:var(--mono);font-size:.63rem;color:var(--text2);line-height:1.8;}
+.field-val code{background:var(--ink4);border-radius:4px;padding:1px 6px;color:var(--cyan);}
+.field-val em{color:var(--volt);font-style:normal;font-size:.6rem;}
+
+/* ── LANG GRID ── */
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px;}
+.lang-item{background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:18px;
+  transition:border-color .2s;}
+.lang-item:hover{border-color:rgba(198,255,0,.2);}
+.lang-item-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.lang-emoji{font-size:1.3rem;}
+.lang-item-name{font-family:var(--display);font-size:.72rem;font-weight:700;color:#fff;}
+.lang-item-sub{font-family:var(--mono);font-size:.55rem;color:var(--muted);}
+.lang-item-desc{font-family:var(--mono);font-size:.62rem;color:var(--muted2);line-height:1.8;margin-bottom:8px;}
+.lang-time{display:inline-block;font-family:var(--mono);font-size:.55rem;
+  background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.18);
+  color:var(--amber);padding:2px 8px;border-radius:4px;}
+
+/* ── PERMISSION GRID ── */
+.perm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;}
+.perm-item{background:var(--ink3);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+.perm-item-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.perm-emoji{font-size:1rem;}
+.perm-name{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--text);}
+.perm-android{font-family:var(--mono);font-size:.57rem;color:var(--muted);margin-bottom:5px;}
+.perm-desc{font-family:var(--mono);font-size:.62rem;color:var(--muted2);line-height:1.7;}
+.perm-default{font-family:var(--mono);font-size:.55rem;margin-top:6px;}
+.perm-default.on{color:var(--green);}
+.perm-default.off{color:var(--muted);}
+
+/* ── PHASE BLOCK ── */
+.phase-block{background:var(--ink2);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;margin-bottom:12px;}
+.phase-head{padding:20px 24px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;background:var(--ink3);}
+.phase-icon{font-size:1.3rem;}
+.phase-tag{font-family:var(--mono);font-size:.57rem;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);}
+.phase-name{font-family:var(--display);font-size:.88rem;font-weight:700;color:#fff;}
+.phase-time{margin-left:auto;font-family:var(--mono);font-size:.58rem;
+  background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.18);
+  color:var(--amber);padding:3px 10px;border-radius:5px;}
+.phase-body{padding:20px 24px;}
+.phase-steps{display:flex;flex-direction:column;gap:0;}
+.ps{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);}
+.ps:last-child{border-bottom:none;padding-bottom:0;}
+.ps-dot{width:7px;height:7px;border-radius:50%;background:var(--volt);flex-shrink:0;margin-top:6px;}
+.ps-text{font-family:var(--mono);font-size:.65rem;color:var(--muted2);line-height:1.85;}
+.ps-text strong{color:var(--text);}
+.ps-text code{background:var(--ink4);border-radius:4px;padding:1px 5px;color:var(--cyan);}
+
+/* ── FILE TABLE ── */
+.file-table{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.file-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);}
+.file-row:last-child{border-bottom:none;}
+.file-row.header{background:var(--ink3);}
+.file-row.header .fc{font-family:var(--mono);font-size:.57rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:500;}
+.fc{padding:11px 16px;font-family:var(--mono);font-size:.63rem;color:var(--text2);border-right:1px solid var(--line);}
+.fc:last-child{border-right:none;color:var(--muted2);}
+.fc code{color:var(--cyan);}
+
+/* ── GUIDE TABS STYLE ── */
+.guide-block{background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:12px;}
+.guide-tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;}
+.gtab{font-family:var(--mono);font-size:.6rem;padding:13px 20px;cursor:pointer;
+  color:var(--muted2);border-right:1px solid var(--line);white-space:nowrap;
+  transition:color .15s,background .15s;user-select:none;}
+.gtab:last-child{border-right:none;}
+.gtab:hover{background:var(--ink3);color:var(--text);}
+.gtab.on{background:rgba(198,255,0,.06);color:var(--volt);}
+.gpanel{display:none;padding:24px;}
+.gpanel.on{display:block;}
+.gpanel .ps{padding:9px 0;}
+
+/* ── TOGGLE DEMO ── */
+.toggle-demo{display:flex;flex-direction:column;gap:0;margin-top:16px;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.td-row{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;
+  border-bottom:1px solid var(--line);}
+.td-row:last-child{border-bottom:none;}
+.td-left{flex:1;}
+.td-name{font-size:.82rem;color:var(--text);margin-bottom:3px;}
+.td-sub{font-family:var(--mono);font-size:.6rem;color:var(--muted2);}
+.toggle-visual{width:42px;height:24px;border-radius:99px;position:relative;flex-shrink:0;}
+.toggle-visual.on{background:var(--volt2);}
+.toggle-visual.off{background:var(--line2);}
+.toggle-thumb{position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;}
+.toggle-visual.on .toggle-thumb{left:21px;}
+.toggle-visual.off .toggle-thumb{left:3px;}
+
+/* ── RESULT DEMO ── */
+.result-demo{background:linear-gradient(135deg,#060c00,#04080e);border:1px solid rgba(198,255,0,.25);
+  border-radius:16px;padding:32px;text-align:center;margin-top:16px;position:relative;overflow:hidden;}
+.result-demo::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 40% at 50% 0%,rgba(198,255,0,.08),transparent 60%);}
+.rd-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--volt2),var(--volt));
+  border-radius:14px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;box-shadow:0 0 40px rgba(198,255,0,.4);position:relative;}
+.rd-title{font-family:var(--display);font-size:1.6rem;font-weight:900;color:#fff;
+  letter-spacing:-1px;margin-bottom:8px;position:relative;}
+.rd-sub{font-family:var(--mono);font-size:.63rem;color:var(--muted2);position:relative;}
+.dl-row-demo{display:flex;align-items:center;gap:14px;padding:14px 0;
+  border-bottom:1px solid var(--line);position:relative;}
+.dl-row-demo:last-child{border-bottom:none;}
+.dl-ico{font-size:1.4rem;flex-shrink:0;}
+.dl-info strong{display:block;font-size:.85rem;margin-bottom:2px;color:var(--text);}
+.dl-info span{font-family:var(--mono);font-size:.6rem;color:var(--muted2);}
+.dl-badge{margin-left:auto;padding:8px 16px;border-radius:8px;font-family:var(--display);
+  font-size:.7rem;font-weight:700;cursor:default;letter-spacing:1px;}
+.dl-badge.primary{background:linear-gradient(135deg,var(--volt2),var(--volt));color:#050600;}
+.dl-badge.secondary{background:var(--ink3);border:1px solid var(--line2);color:var(--text2);font-family:var(--mono);font-size:.65rem;letter-spacing:.3px;}
+
+/* ── TERMINAL ── */
+.terminal{background:#040507;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px;}
+.term-bar{background:var(--ink3);padding:9px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);}
+.tdot{width:10px;height:10px;border-radius:50%;}
+.tdot:nth-child(1){background:#ff5f57}.tdot:nth-child(2){background:#febc2e}.tdot:nth-child(3){background:#28c840}
+.term-title{font-family:var(--mono);font-size:.56rem;color:var(--muted);margin-left:8px;flex:1;text-align:center;}
+.term-body{padding:14px 16px;font-family:var(--mono);font-size:.63rem;line-height:2;color:var(--muted2);}
+.tr{display:grid;grid-template-columns:50px 1fr;gap:8px;}
+.ts{color:#1d2233;}.tv{color:var(--volt)}.tg{color:var(--green)}.ta{color:var(--amber)}.tc{color:var(--cyan)}.tr2{color:var(--red)}
+
+/* ── INFO / WARN ── */
+.info-box{background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.12);
+  border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:.65rem;
+  color:rgba(0,229,255,.8);line-height:1.85;margin-top:14px;}
+.info-box code{background:rgba(0,229,255,.1);border-radius:4px;padding:1px 6px;color:var(--cyan);}
+.warn-box{background:rgba(255,184,0,.04);border:1px solid rgba(255,184,0,.15);
+  border-radius:10px;padding:12px 16px;font-family:var(--mono);font-size:.64rem;
+  color:rgba(255,184,0,.85);line-height:1.85;margin-top:12px;}
+.success-box{background:rgba(0,230,118,.04);border:1px solid rgba(0,230,118,.15);
+  border-radius:10px;padding:12px 16px;font-family:var(--mono);font-size:.64rem;
+  color:rgba(0,230,118,.85);line-height:1.85;margin-top:12px;}
+
+/* ── FINAL CTA ── */
+.final-cta{text-align:center;padding:80px 28px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--ink) 0%,#030408 100%);}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:500px;
+  background:radial-gradient(ellipse,rgba(198,255,0,.09) 0%,transparent 65%);
+  pointer-events:none;}
+.cta-eyebrow{font-family:var(--mono);font-size:.6rem;color:var(--volt);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:20px;}
+.cta-h{font-family:var(--display);font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;
+  color:#fff;line-height:.95;letter-spacing:-2.5px;margin-bottom:18px;position:relative;}
+.cta-h em{color:var(--volt);font-style:normal;}
+.cta-sub{font-family:var(--mono);font-size:.72rem;color:var(--muted2);line-height:1.9;
+  margin-bottom:48px;position:relative;}
+.cta-btn{display:inline-flex;align-items:center;gap:14px;
+  padding:22px 56px;background:linear-gradient(135deg,var(--volt2),var(--volt));
+  color:#050600;font-family:var(--display);font-size:.95rem;font-weight:700;letter-spacing:2px;
+  border-radius:16px;text-decoration:none;position:relative;overflow:hidden;
+  box-shadow:0 12px 64px rgba(198,255,0,.42);transition:transform .15s,box-shadow .2s;}
+.cta-btn::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:translateX(-100%);}
+.cta-btn:hover::after{animation:shine .6s ease forwards;}
+.cta-btn:hover{transform:translateY(-4px);box-shadow:0 20px 80px rgba(198,255,0,.55);}
+@keyframes shine{to{transform:translateX(100%)}}
+.cta-footnote{font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:22px;letter-spacing:.3px;}
+.cta-footnote span{color:var(--green);}
+
+/* ── REVEAL ANIM ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.16,1,.3,1);will-change:opacity,transform;}
+.reveal.in{opacity:1;transform:none;will-change:auto;}
+
+/* content-visibility for off-screen sections */
+section,.phase-block,.card,.lang-item{content-visibility:auto;contain-intrinsic-size:auto 200px;}
+
+@media(max-width:640px){
+  nav{padding:12px 16px;}
+  .page{padding:0 16px 80px;}
+  .perm-grid{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .field-key{border-right:none;border-bottom:1px solid var(--line);}
+  .file-row{grid-template-columns:1fr;}
+  .fc:first-child{border-right:none;border-bottom:1px solid var(--line);}
+  .lang-grid{grid-template-columns:1fr 1fr;}
+  .final-cta{padding:60px 16px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">⚡</div>
+    KATZ APK MAKER <span style="color:var(--cyan);margin-left:4px">PRO</span>
+  </div>
+  <div class="nav-pill">COMPLETE GUIDE</div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero reveal in">
+  <div class="hero-eyebrow">Everything Inside The App — A to Z</div>
+  <h1>KATZ APK MAKER<br><em>PRO v3</em></h1>
+  <p class="hero-sub">A complete walkthrough of every section, field, button, toggle, phase, and output inside the KATZ APK Maker Pro application. Nothing skipped. Nothing assumed.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 — THE HEADER
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">01</div>
+  <div class="sec-title">The <span>Header</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-icon">📦</div>
+    <div>
+      <div class="card-label">Top of the app</div>
+      <div class="card-name">Identity Banner</div>
+    </div>
+  </div>
+  <div class="card-desc">
+    The header is the first thing you see. It sits at the very top of the entire app inside a dark rounded card with a rainbow gradient accent line running across the top edge — volt-green into cyan into purple — that signals this is a premium tool.<br><br>
+    In the top-right corner there is a small badge reading <strong>v3.0 PRO</strong> inside a monospaced bordered pill, so you always know which version of the tool you're running.<br><br>
+    Below that sits the animated <strong>📦 package icon</strong> — a 60×60 volt-green gradient rounded square that pulses its glow every 4 seconds between a soft and bright shadow, giving the header a living, breathing quality.<br><br>
+    The main heading reads <strong>KATZ APK MAKER PRO</strong> — "APK" is coloured volt-green and "PRO" is coloured cyan to visually separate the product name from its tier.<br><br>
+    Directly beneath the title is the tagline in monospace: <em>// ANY LANGUAGE → SIGNED ANDROID APK · ZERO SETUP · GITHUB ACTIONS</em> — this one line summarises the entire purpose of the tool.<br><br>
+    Below the tagline are <strong>8 feature pills</strong> in four colours, each a small bordered badge:
+  </div>
+  <div class="field-list" style="margin-top:16px;">
+    <div class="field-row"><div class="field-key">Volt green pills</div><div class="field-val">✓ HTML/CSS/JS &nbsp;·&nbsp; ✓ Python App &nbsp;·&nbsp; ✓ C/C++</div></div>
+    <div class="field-row"><div class="field-key">Cyan pills</div><div class="field-val">✓ React Native &nbsp;·&nbsp; ✓ Flutter</div></div>
+    <div class="field-row"><div class="field-key">Amber pill</div><div class="field-val">✓ Auto ZIP Extract</div></div>
+    <div class="field-row"><div class="field-key">Purple pills</div><div class="field-val">✓ Multi-language &nbsp;·&nbsp; ✓ Auto APK Download</div></div>
+  </div>
+  <div class="info-box">These pills are purely informational — they give a quick overview of the app's capabilities before you do anything. Clicking them does nothing; they exist to set expectations immediately.</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 — STEP CARDS
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">02</div>
+  <div class="sec-title">The Six <span>Step Cards</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-desc" style="margin-bottom:18px;font-family:var(--mono);font-size:.67rem;color:var(--muted2);line-height:1.9;">
+  Below the header, six cards are laid out in a 2-column grid. Each card is a dark rounded rectangle with a step number badge, an emoji icon, a title, a description, and a status indicator row at the bottom. <strong style="color:var(--text)">Every card is clickable</strong> — tapping one opens its corresponding configuration modal (a full-screen overlay). Cards update their border colour and a green checkmark appears once you save their settings. The status dot at the bottom of each card changes colour: grey = not configured, amber blinking = active, green = complete.
+</div>
+
+<div class="card card-accent-cyan">
+  <div class="card-head">
+    <div class="card-icon">📱</div>
+    <div><div class="card-label">Step 01</div><div class="card-name">APP DETAILS</div></div>
+  </div>
+  <div class="card-desc">Opens Modal 1. This is where you define the identity of your Android app. Every field here directly affects the generated <code>AndroidManifest.xml</code> and <code>app/build.gradle</code> files.</div>
+  <div class="field-list">
+    <div class="field-row"><div class="field-key">App Name <span class="req">*</span></div><div class="field-val">The display name shown on the Android home screen and app drawer. Should be ≤30 characters. Example: <code>My Awesome App</code>. Has an inline guide button (ℹ) that reveals a tooltip when clicked.</div></div>
+    <div class="field-row"><div class="field-key">Package ID <span class="req">*</span></div><div class="field-val">Reverse-domain unique identifier for your app. Must be lowercase letters, numbers, and dots only. Must have at least 2 segments separated by a dot. Example: <code>com.john.myapp</code>. Has real-time validation — an error message appears instantly if the format is wrong. This ID is permanent once published to the Play Store.</div></div>
+    <div class="field-row"><div class="field-key">Version Name</div><div class="field-val">Human-readable version displayed to users in app stores and Settings. Use semantic versioning: <code>1.0.0</code>. Defaults to <code>1.0.0</code>.</div></div>
+    <div class="field-row"><div class="field-key">Version Code</div><div class="field-val">Internal integer. Must be incremented with every release for Android to recognise an update. Start at <code>1</code>, go up to <code>2</code>, <code>3</code>, etc. Never decrement.</div></div>
+    <div class="field-row"><div class="field-key">Display Mode</div><div class="field-val">Dropdown with 3 options: <em>Standalone</em> — looks like a native app with no browser bar (recommended for most apps). <em>Fullscreen</em> — hides all system UI including the status bar, ideal for games. <em>Minimal UI</em> — shows minimal browser chrome.</div></div>
+    <div class="field-row"><div class="field-key">Orientation</div><div class="field-val">Dropdown: <em>Any (auto-rotate)</em> — follows the device sensor. <em>Portrait only</em> — locks to vertical. <em>Landscape only</em> — locks to horizontal. This writes <code>android:screenOrientation</code> into the manifest activity.</div></div>
+    <div class="field-row"><div class="field-key">Min Android Version</div><div class="field-val">The oldest Android version your app will install on. Options: API 21 (Android 5.0) covers 98% of devices; API 24 (7.0) covers 95%; API 26 (8.0) covers 90%; API 28 (9.0) covers 85%. Lower = wider compatibility.</div></div>
+    <div class="field-row"><div class="field-key">Target SDK</div><div class="field-val">The Android version your app is built against. Always latest: API 34 (Android 14) or API 33 (Android 13). This is locked to the highest available for best Play Store compliance.</div></div>
+  </div>
+  <div class="success-box">✓ Saving clicks the "Save Details →" button in the modal footer. The Step 01 card then shows a green ✓ badge and its status dot turns green.</div>
+</div>
+
+<div class="card card-accent-purple" style="margin-top:12px;">
+  <div class="card-head">
+    <div class="card-icon">🎨</div>
+    <div><div class="card-label">Step 02</div><div class="card-name">APPEARANCE</div></div>
+  </div>
+  <div class="card-desc">Opens Modal 2. Controls all visual identity of your APK — colours, icons, and splash screen. These values populate the Android resource files, manifest, and icon drawables.</div>
+  <div class="field-list">
+    <div class="field-row"><div class="field-key">Theme Color</div><div class="field-val">A colour picker paired with a hex text input. The two stay in sync — change either one and the other updates. This colour tints the Android status bar and browser toolbar. Default is volt-green <code>#c6ff00</code>. Should match your primary brand colour.</div></div>
+    <div class="field-row"><div class="field-key">Background Color</div><div class="field-val">The background shown during app startup before your WebView content renders. Should match your app's main background to avoid a jarring flash. Default is near-black <code>#0a0b0f</code>.</div></div>
+    <div class="field-row"><div class="field-key">App Icon</div><div class="field-val">Drag-and-drop zone accepting PNG, JPG, SVG, or WebP. Recommended: 512×512 transparent PNG. The app uses a canvas element to centre-crop and convert any uploaded image to a 192×192 PNG, which is then embedded as a base64 Android drawable resource. If you skip this, KATZ auto-generates a letter icon from your app name initial and your chosen theme colour.</div></div>
+    <div class="field-row"><div class="field-key">Splash Background</div><div class="field-val">A separate colour picker for the Android splash screen background. Can differ from the main background colour. Defaults to near-black.</div></div>
+    <div class="field-row"><div class="field-key">Status Bar Style</div><div class="field-val">Dropdown: <em>Light</em> — white icons on the status bar (for dark backgrounds). <em>Dark</em> — black icons (for light backgrounds). This writes the correct WindowLightStatusBar flag into your app theme.</div></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px;">
+  <div class="card-head">
+    <div class="card-icon">💻</div>
+    <div><div class="card-label">Step 03</div><div class="card-name">PROJECT TYPE & FILES</div></div>
+  </div>
+  <div class="card-desc">Opens Modal 3. This is where you tell KATZ what kind of project you're building and provide your source files. The modal dynamically changes its content based on the language you pick. A 3-column grid of language cards appears at the top — click one and the form below updates instantly.</div>
+  <div class="lang-grid">
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">🌐</div><div><div class="lang-item-name">HTML/JS</div><div class="lang-item-sub">Web App</div></div></div>
+      <div class="lang-item-desc">Drag-drop zone for .html, .css, .js, images, fonts, audio, video. Entry point must be <code>index.html</code>. Wraps files in a full-screen WebView Activity with JS enabled.</div>
+      <span class="lang-time">~4–6 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">🔗</div><div><div class="lang-item-name">URL</div><div class="lang-item-sub">Web URL</div></div></div>
+      <div class="lang-item-desc">A single text input for any HTTPS URL. No files needed. The APK opens that URL in fullscreen WebView. Device needs internet to load it.</div>
+      <span class="lang-time">~4–5 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">🐍</div><div><div class="lang-item-name">Python</div><div class="lang-item-sub">Chaquopy</div></div></div>
+      <div class="lang-item-desc">Upload .py files. Entry point must be <code>main.py</code>. Additional text field for pip packages (comma-separated). Uses Chaquopy 14.0 SDK, Python 3.8 runtime.</div>
+      <span class="lang-time">~8–12 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">⚛️</div><div><div class="lang-item-name">React</div><div class="lang-item-sub">Web/Native</div></div></div>
+      <div class="lang-item-desc">Upload the contents of your <code>/build</code> or <code>/dist</code> folder after running <code>npm run build</code>. Entry point must be <code>index.html</code>.</div>
+      <span class="lang-time">~6–10 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">🦋</div><div><div class="lang-item-name">Flutter</div><div class="lang-item-sub">Dart</div></div></div>
+      <div class="lang-item-desc">Upload <code>pubspec.yaml</code>, all .dart files from <code>lib/</code>, and assets. Workflow installs Flutter SDK latest stable, then runs <code>flutter build apk --release</code>.</div>
+      <span class="lang-time">~10–14 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">⚙️</div><div><div class="lang-item-name">C/C++</div><div class="lang-item-sub">NDK</div></div></div>
+      <div class="lang-item-desc">Upload .c, .cpp, .h files. KATZ auto-generates <code>CMakeLists.txt</code> and a JNI bridge. Uses Android NDK r25, CMake 3.22. Targets arm64-v8a and armeabi-v7a.</div>
+      <span class="lang-time">~8–12 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">☕</div><div><div class="lang-item-name">Java</div><div class="lang-item-sub">Native</div></div></div>
+      <div class="lang-item-desc">Upload .java files plus XML layouts and images. Place files in correct package structure matching your package ID.</div>
+      <span class="lang-time">~5–8 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">🎯</div><div><div class="lang-item-name">Kotlin</div><div class="lang-item-sub">Native</div></div></div>
+      <div class="lang-item-desc">Upload .kt and .kts files with XML resources. For a simple app, just <code>MainActivity.kt</code> and your layout XML is enough.</div>
+      <span class="lang-time">~5–8 min build</span>
+    </div>
+    <div class="lang-item">
+      <div class="lang-item-top"><div class="lang-emoji">🎮</div><div><div class="lang-item-name">Unity</div><div class="lang-item-sub">WebGL</div></div></div>
+      <div class="lang-item-desc">Export from Unity via File → Build Settings → WebGL → Build. Upload the entire output folder: .html, .js, .wasm, .data files. Wrapped in a WebGL-capable WebView.</div>
+      <span class="lang-time">~5–7 min build</span>
+    </div>
+  </div>
+  <div class="info-box" style="margin-top:14px;">All file upload zones support drag-and-drop and click-to-browse. Uploaded files appear as removable pills below the zone. Each file is stored in memory as a JavaScript File object and later base64-encoded for the GitHub API push. You can remove any file by clicking the ✕ on its pill.</div>
+</div>
+
+<div class="card card-accent-amber" style="margin-top:12px;">
+  <div class="card-head">
+    <div class="card-icon">🔐</div>
+    <div><div class="card-label">Step 04</div><div class="card-name">GITHUB CONFIG</div></div>
+  </div>
+  <div class="card-desc">Opens Modal 4. This is where KATZ connects to GitHub to host and build your project. Everything beyond this point is fully automatic.</div>
+  <div class="field-list">
+    <div class="field-row"><div class="field-key">Personal Access Token <span class="req">*</span></div><div class="field-val">Your GitHub PAT (classic) starting with <code>ghp_</code>. It's a password field by default. A 👁 toggle button on the right reveals/hides the token. Has a built-in guide (ℹ) that shows the exact 6-step process to generate one. A cyan info box below has a direct link to GitHub's token creation page. The token is never sent to any third-party server — it only communicates directly with <code>api.github.com</code> from your browser.</div></div>
+    <div class="field-row"><div class="field-key">GitHub Username <span class="req">*</span></div><div class="field-val">Your exact GitHub account username (not your email). Found in your profile URL: <code>github.com/USERNAME</code>.</div></div>
+    <div class="field-row"><div class="field-key">Repository Name <span class="req">*</span></div><div class="field-val">The name for the GitHub repo where your project will be pushed. Use lowercase letters, numbers, hyphens. Example: <code>myapp-android</code>. If the repo already exists, KATZ reuses it. If not, it creates it automatically.</div></div>
+    <div class="field-row"><div class="field-key">Private Repository</div><div class="field-val">Toggle switch. When ON, the repo is created as private — your source code is not publicly visible. The APK still builds and downloads normally even in a private repo.</div></div>
+    <div class="field-row"><div class="field-key">Force Push</div><div class="field-val">Toggle switch. ON by default. When enabled, all files in the repo are overwritten on each build — ideal for rebuilding the same app. Turn OFF if you want to preserve existing files that aren't part of the current build.</div></div>
+  </div>
+</div>
+
+<div class="card card-accent-green" style="margin-top:12px;">
+  <div class="card-head">
+    <div class="card-icon">⚙️</div>
+    <div><div class="card-label">Step 05 — Optional</div><div class="card-name">PERMISSIONS & FEATURES</div></div>
+  </div>
+  <div class="card-desc">Opens Modal 5. This is the only optional step. All permissions default to OFF except Internet Access and Mixed Content, which are pre-enabled. Each permission is a toggle switch with a label, description, and the exact Android permission string it adds to the manifest.</div>
+  <div class="perm-grid">
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">🌐</div><div class="perm-name">Internet Access</div></div>
+      <div class="perm-android"><code>INTERNET</code></div>
+      <div class="perm-desc">Allows the app to make network requests. Required for any web app, API calls, or loading remote images/scripts.</div>
+      <div class="perm-default on">● Default: ON</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">📁</div><div class="perm-name">Read External Storage</div></div>
+      <div class="perm-android"><code>READ_EXTERNAL_STORAGE</code></div>
+      <div class="perm-desc">Access files on the device's SD card or shared storage. Applies to Android 9 and below; Android 10+ uses scoped storage.</div>
+      <div class="perm-default off">● Default: OFF</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">💾</div><div class="perm-name">Write External Storage</div></div>
+      <div class="perm-android"><code>WRITE_EXTERNAL_STORAGE</code></div>
+      <div class="perm-desc">Save files to device storage. Needed if your app downloads or exports files. Also applies to Android 9 and below.</div>
+      <div class="perm-default off">● Default: OFF</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">📷</div><div class="perm-name">Camera</div></div>
+      <div class="perm-android"><code>CAMERA</code></div>
+      <div class="perm-desc">Access the device camera for photo/video capture. Enable if your web app uses <code>getUserMedia()</code> for camera input.</div>
+      <div class="perm-default off">● Default: OFF</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">🎤</div><div class="perm-name">Microphone</div></div>
+      <div class="perm-android"><code>RECORD_AUDIO</code></div>
+      <div class="perm-desc">Access the microphone. Enable for voice recording, speech recognition, or any audio input in your app.</div>
+      <div class="perm-default off">● Default: OFF</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">📍</div><div class="perm-name">Location (Fine GPS)</div></div>
+      <div class="perm-android"><code>ACCESS_FINE_LOCATION</code></div>
+      <div class="perm-desc">Precise GPS coordinates. Enable for mapping apps or anything using the Geolocation API. Works in combination with the Geolocation WebView feature toggle.</div>
+      <div class="perm-default off">● Default: OFF</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">🔔</div><div class="perm-name">Post Notifications</div></div>
+      <div class="perm-android"><code>POST_NOTIFICATIONS</code></div>
+      <div class="perm-desc">Required on Android 13+ (API 33+) to show push notifications. If your app uses any notification system, this must be enabled.</div>
+      <div class="perm-default off">● Default: OFF</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">🔒</div><div class="perm-name">Mixed Content</div></div>
+      <div class="perm-android">WebView setting</div>
+      <div class="perm-desc">Allows HTTP resources inside HTTPS pages in the WebView. Needed for some third-party APIs that still use HTTP. Sets <code>MIXED_CONTENT_ALWAYS_ALLOW</code>.</div>
+      <div class="perm-default on">● Default: ON</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">📂</div><div class="perm-name">File Access in WebView</div></div>
+      <div class="perm-android">WebView setting</div>
+      <div class="perm-desc">Allows the WebView to load <code>file://</code> URLs — needed for locally bundled assets. Sets <code>allowFileAccess = true</code> and <code>allowFileAccessFromFileURLs = true</code>.</div>
+      <div class="perm-default on">● Default: ON</div>
+    </div>
+    <div class="perm-item">
+      <div class="perm-item-top"><div class="perm-emoji">🌍</div><div class="perm-name">Geolocation in WebView</div></div>
+      <div class="perm-android">WebView + manifest</div>
+      <div class="perm-desc">Bridges <code>navigator.geolocation</code> from your web app into the Android location system. Enables the <code>WebChromeClient.onGeolocationPermissionsShowPrompt</code> callback in <code>MainActivity.kt</code>.</div>
+      <div class="perm-default off">● Default: OFF</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-accent-purple" style="margin-top:12px;">
+  <div class="card-head">
+    <div class="card-icon">📖</div>
+    <div><div class="card-label">Step 06</div><div class="card-name">USER GUIDE</div></div>
+  </div>
+  <div class="card-desc">Opens Modal 6 — the built-in documentation panel. This card does not need to be "completed" — its dot is always purple and its label always reads "Read docs". Clicking it opens a tabbed help system with 5 tabs:</div>
+  <div class="guide-block">
+    <div class="guide-tabs">
+      <div class="gtab on" onclick="switchTab('quick',this)">Quick Start</div>
+      <div class="gtab" onclick="switchTab('github',this)">GitHub Setup</div>
+      <div class="gtab" onclick="switchTab('langs',this)">Languages</div>
+      <div class="gtab" onclick="switchTab('zip',this)">ZIP & Download</div>
+      <div class="gtab" onclick="switchTab('faq',this)">FAQ / Errors</div>
+    </div>
+    <div class="gpanel on" id="tab-quick">
+      <div class="phase-steps">
+        <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Quick Start</strong> — A 6-step numbered walkthrough covering the entire flow from "configure app" to "install on phone." Each step maps directly to one of the 6 step cards.</div></div>
+        <div class="ps"><div class="ps-dot"></div><div class="ps-text">A green success box at the bottom reads: <em>"✓ Total time: 5–10 minutes including GitHub Actions build (~4–7 min)"</em></div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="tab-github">
+      <div class="phase-steps">
+        <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>GitHub Setup tab</strong> — Full 6-step visual guide to generating a GitHub Personal Access Token, with screenshots described in text. Includes a warning about the 2,000 free Actions minutes per month.</div></div>
+        <div class="ps"><div class="ps-dot"></div><div class="ps-text">Second sub-section explains the GitHub Actions workflow in 3 bullet points: what the generated YAML file does, what the runner installs, and how KATZ polls the API.</div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="tab-langs">
+      <div class="phase-steps">
+        <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Languages tab</strong> — Lists all 8 supported project types with descriptions of what each wraps, what the build does, and any requirements. Includes a warning that Python, Flutter, and C/C++ take 8–12 minutes.</div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="tab-zip">
+      <div class="phase-steps">
+        <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>ZIP & Download tab</strong> — Explains that GitHub delivers APKs as ZIPs (because that's how GitHub Actions artifacts work). Shows 4-step sideload installation guide: extract ZIP → transfer to phone → enable Unknown Sources → tap APK. Also covers how to manually download if auto-download fails.</div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="tab-faq">
+      <div class="phase-steps">
+        <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>FAQ/Errors tab</strong> — Covers 5 common error messages with exact causes and fixes: Invalid token (HTTP 401), all pushes failed, build failed, timeout, invalid package ID. Plus 3 pro tips on reusing repos, free tier limits, and keystore reuse.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3 — BUILD BUTTON
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">03</div>
+  <div class="sec-title">The <span>BUILD Button</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card card-accent-cyan">
+  <div class="card-head">
+    <div class="card-icon">⚡</div>
+    <div><div class="card-label">Primary action</div><div class="card-name">BUILD MY APK</div></div>
+  </div>
+  <div class="card-desc">
+    A full-width volt-green gradient button with lightning bolt icon and the text <strong>BUILD MY APK</strong> in large bold display font. This is the single most important element in the entire app.<br><br>
+    <strong>Disabled state:</strong> By default the button is greyed out (25% opacity) and has a not-allowed cursor. The <code>chk()</code> validation function runs every time any required field changes. The button only becomes active once all four required fields are filled: App Name, Package ID, GitHub Token, and GitHub Username.<br><br>
+    <strong>Hover state:</strong> A shine animation sweeps left-to-right across the button surface. The button lifts 2px and the volt glow shadow intensifies from 28% to 42% opacity.<br><br>
+    <strong>During build:</strong> The button gets disabled again, and its label changes to show a spinner-style progress text. When the build finishes successfully it changes to <strong>👑 DONE</strong>.<br><br>
+    <strong>What happens when clicked:</strong> The <code>run()</code> function fires, which kicks off the entire 4-phase automated build pipeline described in the next section.
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4 — BUILD PIPELINE
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">04</div>
+  <div class="sec-title">The Build <span>Pipeline</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-desc" style="font-family:var(--mono);font-size:.67rem;color:var(--muted2);line-height:1.9;margin-bottom:18px;">
+  When you click BUILD, a hidden <code>#pipeline</code> div becomes visible below the build button. It contains a progress bar at the top and four phase sections, each with step indicators and a shared live terminal log. The progress percentage counter in the top-right counts from 0% to 100% as each sub-step completes.
+</div>
+
+<div class="phase-block">
+  <div class="phase-head">
+    <div class="phase-icon">🔨</div>
+    <div><div class="phase-tag">Phase 1</div><div class="phase-name">Generate Project</div></div>
+    <div class="phase-time">~3–5 seconds · runs in browser</div>
+  </div>
+  <div class="phase-body">
+    <div class="phase-steps">
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text">KATZ reads all your configured values — app name, package ID, version, permissions, colours, orientation, SDK levels, language choice, and uploaded files — and generates every Android project file entirely in JavaScript, in your browser. No server involved.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text">A unique random <strong>keystore password</strong> is generated (12-character alphanumeric) and stored in memory. This password is used later to sign the APK and is encrypted as a GitHub Actions secret.</div></div>
+    </div>
+    <div class="file-table">
+      <div class="file-row header"><div class="fc">File</div><div class="fc">Purpose</div></div>
+      <div class="file-row"><div class="fc"><code>AndroidManifest.xml</code></div><div class="fc">App permissions, activity config, orientation, display mode, internet access flag</div></div>
+      <div class="file-row"><div class="fc"><code>app/build.gradle</code></div><div class="fc">Package ID, minSdk, targetSdk, version code/name, signing config with keystore path and env vars</div></div>
+      <div class="file-row"><div class="fc"><code>build.gradle</code></div><div class="fc">Root Gradle file with Kotlin 1.9.22 classpath, Android build tools 8.2.2</div></div>
+      <div class="file-row"><div class="fc"><code>settings.gradle</code></div><div class="fc">Repo mode, dependency resolution, project name, includes :app module</div></div>
+      <div class="file-row"><div class="fc"><code>gradle.properties</code></div><div class="fc">AndroidX enabled, Jetifier, JVM args (-Xmx2048m), Kotlin code style</div></div>
+      <div class="file-row"><div class="fc"><code>gradle/wrapper/gradle-wrapper.properties</code></div><div class="fc">Points to Gradle 8.2 binary distribution URL</div></div>
+      <div class="file-row"><div class="fc"><code>gradlew</code></div><div class="fc">Shell bootstrap script that downloads the Gradle wrapper JAR if missing, then delegates to it</div></div>
+      <div class="file-row"><div class="fc"><code>MainActivity.kt</code></div><div class="fc">Kotlin WebView activity with JS enabled, DOM storage, file access, mixed content mode, geolocation bridge, and WebViewClient to prevent external URL opening</div></div>
+      <div class="file-row"><div class="fc"><code>res/values/strings.xml</code></div><div class="fc">App name string resource</div></div>
+      <div class="file-row"><div class="fc"><code>res/values/colors.xml</code></div><div class="fc">primaryColor, primaryColorDark, accent — all set to your theme colour</div></div>
+      <div class="file-row"><div class="fc"><code>res/values/styles.xml</code></div><div class="fc">AppTheme extending Theme.AppCompat.Light.NoActionBar, with your background colour as windowBackground</div></div>
+      <div class="file-row"><div class="fc"><code>res/mipmap-*/ic_launcher.png</code></div><div class="fc">Your icon (or generated letter icon) embedded as a base64 PNG drawable resource</div></div>
+      <div class="file-row"><div class="fc"><code>.github/workflows/build-apk.yml</code></div><div class="fc">The entire GitHub Actions workflow YAML — sets up JDK 17 (Temurin), installs Gradle 8.2, configures Android SDK, generates a keystore, runs assembleRelease, uploads APK artifact</div></div>
+      <div class="file-row"><div class="fc">Your source files</div><div class="fc">All uploaded files base64-encoded and placed inside <code>app/src/main/assets/www/</code> for web-type projects, or in their correct source directories for native builds</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-block">
+  <div class="phase-head">
+    <div class="phase-icon">⬆</div>
+    <div><div class="phase-tag">Phase 2</div><div class="phase-name">Push to GitHub</div></div>
+    <div class="phase-time">~10–30 seconds</div>
+  </div>
+  <div class="phase-body">
+    <div class="phase-steps">
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Token validation:</strong> KATZ calls <code>api.github.com/user</code> with your token to verify it's valid. If it returns HTTP 401, the build stops immediately with an error message.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Repo check/create:</strong> Calls <code>GET /repos/{user}/{repo}</code>. If the repo doesn't exist (404), KATZ creates it automatically via <code>POST /user/repos</code> with your chosen visibility (public or private).</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Secret encryption:</strong> KATZ fetches your repo's public key from the GitHub API, then uses the <strong>libsodium-wrappers</strong> library (loaded from CDN) to encrypt your keystore password using that key. The encrypted value is set as two GitHub Actions secrets: <code>KEYSTORE_PASSWORD</code> and <code>KEY_PASSWORD</code>. This means the plain-text password never enters the repo — only the encrypted version visible to GitHub Actions.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>File push:</strong> Every generated file is pushed one-by-one via <code>PUT /repos/{user}/{repo}/contents/{path}</code>. The terminal shows a per-file counter: "Pushing 18 files to GitHub…" and the stats boxes update in real-time showing "Pushed: X" and "Failed: X". A 60ms delay between files prevents hitting GitHub's rate limits.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text">If all pushes fail, the build halts with an error directing you to check your token scope. If at least one file pushed successfully, the build continues even if some non-critical files failed.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-block">
+  <div class="phase-head">
+    <div class="phase-icon">⚙️</div>
+    <div><div class="phase-tag">Phase 3</div><div class="phase-name">GitHub Actions Build</div></div>
+    <div class="phase-time">~4–14 min depending on language</div>
+  </div>
+  <div class="phase-body">
+    <div class="phase-steps">
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text">The push to <code>main</code> branch in Phase 2 automatically triggers the GitHub Actions workflow because it contains <code>on: push: branches: [main]</code>. No manual trigger needed.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text">A <strong>poll bar</strong> becomes visible: it shows a label ("Waiting for runner…" → "Build in progress…"), an ETA countdown timer, and an amber progress bar that fills as time passes relative to the 8-minute maximum wait.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text">KATZ calls <code>GET /repos/{user}/{repo}/actions/runs</code> every 10 seconds, looking for the latest run triggered by the push. It reads the <code>status</code> field (queued → in_progress → completed) and the <code>conclusion</code> field (success / failure).</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>On success:</strong> Proceeds to Phase 4. <strong>On failure:</strong> Shows a partial result panel with a direct link to the GitHub Actions tab so you can read the full Gradle error log. The build button is re-enabled so you can fix issues and retry.</div></div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div><span class="term-title">live build output</span></div>
+      <div class="term-body">
+        <div class="tr"><span class="ts">00:01</span><span class="tv">─── Phase 1: Generating Android project ───</span></div>
+        <div class="tr"><span class="ts">00:04</span><span class="tg">✓ AndroidManifest.xml · build.gradle · MainActivity.kt · 14 files</span></div>
+        <div class="tr"><span class="ts">00:06</span><span class="tv">─── Phase 2: Pushing to GitHub ───</span></div>
+        <div class="tr"><span class="ts">00:09</span><span class="tg">✓ KEYSTORE_PASSWORD + KEY_PASSWORD → secrets set</span></div>
+        <div class="tr"><span class="ts">00:22</span><span class="tg">✓ 18 files pushed to main (0 failed)</span></div>
+        <div class="tr"><span class="ts">00:24</span><span class="tv">─── Phase 3: Waiting for GitHub Actions ───</span></div>
+        <div class="tr"><span class="ts">00:34</span><span class="ta">Workflow queued — waiting for runner…</span></div>
+        <div class="tr"><span class="ts">02:14</span><span class="ta">Build in_progress · ~3m remaining</span></div>
+        <div class="tr"><span class="ts">05:44</span><span class="tg">✓ Build succeeded (conclusion: success)</span></div>
+        <div class="tr"><span class="ts">05:46</span><span class="tv">─── Phase 4: Downloading APK ───</span></div>
+        <div class="tr"><span class="ts">05:49</span><span class="tg">✓ Artifact: app-release.apk (4.2 MB)</span></div>
+        <div class="tr"><span class="ts">05:52</span><span class="tg">✓ APK downloaded in 352s ● BUILD COMPLETE</span></div>
+      </div>
+    </div>
+    <div class="info-box">The terminal log uses colour-coded prefixes: <span style="color:var(--green)">green = success</span>, <span style="color:var(--amber)">amber = working/waiting</span>, <span style="color:var(--cyan)">cyan = info</span>, <span style="color:var(--volt)">volt = phase header</span>, <span style="color:var(--red)">red = error</span>. Each line has a timestamp from build start. A blinking cursor appears at the active line.</div>
+  </div>
+</div>
+
+<div class="phase-block">
+  <div class="phase-head">
+    <div class="phase-icon">📦</div>
+    <div><div class="phase-tag">Phase 4</div><div class="phase-name">Download APK</div></div>
+    <div class="phase-time">~5–15 seconds</div>
+  </div>
+  <div class="phase-body">
+    <div class="phase-steps">
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Get artifact URL:</strong> Calls <code>GET /repos/{user}/{repo}/actions/runs/{runId}/artifacts</code> to find the artifact uploaded by the workflow. Gets the artifact name and size in MB.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Download ZIP:</strong> Fetches the artifact download URL. GitHub delivers APK artifacts as ZIP archives — this is how all GitHub Actions artifacts work. The ZIP is downloaded as a Blob using the browser's <code>fetch()</code> API with your GitHub token in the Authorization header.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Extract APK:</strong> KATZ uses the <strong>JSZip</strong> library (loaded from CDN) to decompress the ZIP in-browser. It finds the <code>.apk</code> file inside, extracts it, and creates an <code>Object URL</code> pointing to the raw APK blob.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Trigger download:</strong> A hidden <code>&lt;a download&gt;</code> element is created programmatically, its <code>href</code> set to the Object URL, and <code>.click()</code> is called — this triggers your browser's native download dialog. The Object URL is revoked after 15 seconds to free memory.</div></div>
+      <div class="ps"><div class="ps-dot"></div><div class="ps-text">If the auto-download fails due to browser security restrictions, KATZ falls back to showing the partial result panel with a manual download link pointing directly to your GitHub Actions page.</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 5 — STATS BAR
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">05</div>
+  <div class="sec-title">Live <span>Stats Bar</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card">
+  <div class="card-desc">
+    Below the terminal, four stat boxes update in real-time during the build. Each is a small dark card with a large volt-green number on top and a monospace label below:
+  </div>
+  <div class="field-list" style="margin-top:16px;">
+    <div class="field-row"><div class="field-key">Files Built</div><div class="field-val">Total count of files generated in Phase 1. Updates to the final count once generation is complete (typically 14–22 files depending on language and permissions).</div></div>
+    <div class="field-row"><div class="field-key">Pushed</div><div class="field-val">Count of files successfully pushed to GitHub via the API. Increments with each successful push during Phase 2. Displayed in volt-green.</div></div>
+    <div class="field-row"><div class="field-key">Failed</div><div class="field-val">Count of file pushes that returned an error. Displayed in red. Any failures here are logged in the terminal as red ✗ lines. Non-critical failures (e.g. a README that already exists) don't stop the build.</div></div>
+    <div class="field-row"><div class="field-key">Elapsed</div><div class="field-val">A live timer that starts when you click BUILD and counts up every second (e.g. "0s" → "312s"). It stops when the build completes — success or failure. Lets you track total real-world build time.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 6 — RESULT PANEL
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">06</div>
+  <div class="sec-title">The <span>Result Panel</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-desc" style="font-family:var(--mono);font-size:.67rem;color:var(--muted2);line-height:1.9;margin-bottom:18px;">
+  After the build completes — success or partial — a result panel slides into view below the pipeline. It exists in two states: the full success panel and the partial/error panel.
+</div>
+
+<div class="card card-accent-green">
+  <div class="card-head"><div class="card-icon">🎉</div><div><div class="card-label">Success state</div><div class="card-name">APK BUILD COMPLETE</div></div></div>
+  <div class="card-desc">When all 4 phases complete successfully, the full success panel appears:</div>
+  <div class="result-demo">
+    <div class="rd-icon">📦</div>
+    <div class="rd-title">APK Ready!</div>
+    <div class="rd-sub">Your signed Android APK has been built and downloaded</div>
+  </div>
+  <div class="field-list" style="margin-top:14px;">
+    <div class="field-row"><div class="field-key">Success header</div><div class="field-val">A large volt-glow card with a radial gradient background, a pulsing pop-animation APK icon, "APK Ready!" headline, and a subline confirming the download. The icon animates in with a spring-style scale-from-zero effect.</div></div>
+    <div class="field-row"><div class="field-key">Download card</div><div class="field-val">A dark card titled "DOWNLOAD" with two rows: (1) the APK ZIP file with name, size in MB, and a volt-green primary "⬇ DOWNLOAD APK" button that re-triggers the download if needed. (2) A "Manual download" row with a secondary button linking directly to your GitHub Actions artifact page.</div></div>
+    <div class="field-row"><div class="field-key">Install steps card</div><div class="field-val">A 4-step numbered guide titled "HOW TO INSTALL": 1. Extract ZIP to find the .apk. 2. Transfer to phone (USB / Drive / Bluetooth). 3. Enable "Install unknown apps" in Android settings. 4. Tap the APK file → Install. Each step has a volt-green numbered badge.</div></div>
+    <div class="field-row"><div class="field-key">Build summary</div><div class="field-val">A small data block showing: App name, Package ID, Version, Build time, Repository URL, and Actions workflow URL — all the key facts about what was just built.</div></div>
+  </div>
+</div>
+
+<div class="card card-accent-amber" style="margin-top:12px;">
+  <div class="card-head"><div class="card-icon">⚠️</div><div><div class="card-label">Partial/error state</div><div class="card-name">PARTIAL RESULT PANEL</div></div></div>
+  <div class="card-desc">If the build succeeded on GitHub but the auto-download failed (browser security restriction), or if the build itself failed, a partial result panel is shown instead. It includes:<br><br>
+  • A warning-coloured header explaining what happened<br>
+  • A direct link to <code>github.com/{user}/{repo}/actions</code> to view the full build log<br>
+  • A manual download link if the build succeeded but extraction failed<br>
+  • The build button is re-enabled so you can retry or fix and rebuild
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 7 — WHAT GETS BUILT
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">07</div>
+  <div class="sec-title">What Gets <span>Built On GitHub</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card">
+  <div class="card-desc">The generated <code>.github/workflows/build-apk.yml</code> file is the heart of the cloud build. Here's exactly what the Actions runner executes on Ubuntu:</div>
+  <div class="phase-steps" style="margin-top:18px;">
+    <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>actions/checkout@v4</strong> — Checks out your repo onto the runner machine.</div></div>
+    <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>actions/setup-java@v4</strong> — Installs Temurin JDK 17, which is required to run Gradle and the Android build tools.</div></div>
+    <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Gradle 8.2 installation</strong> — Downloads Gradle 8.2 binary from Gradle's servers and adds it to the PATH. The <code>gradlew</code> bootstrap script handles the Gradle wrapper JAR download automatically.</div></div>
+    <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Android SDK setup</strong> — The <code>app/build.gradle</code> references the Android SDK. GitHub-hosted Ubuntu runners come with the Android SDK pre-installed at <code>/usr/local/lib/android/sdk</code>.</div></div>
+    <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>Keystore generation</strong> — The workflow runs <code>keytool -genkey</code> with your app name and package ID to create a <code>keystore.jks</code> signing file. The password comes from the <code>KEYSTORE_PASSWORD</code> environment variable (which was set from your GitHub Actions secret).</div></div>
+    <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>./gradlew assembleRelease</strong> — Compiles everything, links resources, runs ProGuard rules (minifyEnabled false by default), and produces a release APK at <code>app/build/outputs/apk/release/app-release.apk</code>.</div></div>
+    <div class="ps"><div class="ps-dot"></div><div class="ps-text"><strong>actions/upload-artifact@v4</strong> — Uploads the compiled APK as a workflow artifact named after your app. This makes it downloadable via the GitHub API and directly from the Actions UI.</div></div>
+  </div>
+  <div class="warn-box">⚠️ GitHub's free tier provides 2,000 Actions minutes per month on public repos and 2,000 minutes for private repos on the free plan. Each build uses roughly 4–14 minutes depending on language. That gives you approximately 150–500 builds per month at no cost.</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 8 — EXTERNAL LIBRARIES
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">08</div>
+  <div class="sec-title">External <span>Libraries Used</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card card-accent-purple">
+  <div class="card-desc">KATZ APK Maker loads two JavaScript libraries from CDN at runtime. Both are loaded via <code>&lt;script src&gt;</code> tags pointing to cdnjs.cloudflare.com before the main application script:</div>
+  <div class="field-list" style="margin-top:16px;">
+    <div class="field-row"><div class="field-key">libsodium-wrappers<br><span style="font-size:.58rem;color:var(--muted)">v0.7.11</span></div><div class="field-val">A JavaScript port of the libsodium cryptographic library. Used exclusively for encrypting the keystore password before setting it as a GitHub Actions secret. GitHub's Secrets API requires the secret value to be encrypted with the repo's public key using <code>crypto_box_seal</code> (X25519 + XSalsa20-Poly1305). Without this library, secret-setting would be impossible from the browser.</div></div>
+    <div class="field-row"><div class="field-key">JSZip<br><span style="font-size:.58rem;color:var(--muted)">v3.10.1</span></div><div class="field-val">A JavaScript library for reading and writing ZIP files in the browser. GitHub Actions artifacts are always delivered as ZIP archives. JSZip decompresses the downloaded ZIP blob in-memory, finds the <code>.apk</code> file inside, and extracts it as a new Blob that can be downloaded directly. Without JSZip, you'd always get a ZIP instead of a bare APK.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 9 — VISUAL & UX DETAILS
+══════════════════════════════════════════════ -->
+<div class="reveal">
+<div class="sec-header">
+  <div class="sec-num">09</div>
+  <div class="sec-title">Visual & <span>UX Details</span></div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card card-accent-cyan">
+  <div class="card-desc">KATZ APK Maker has a carefully crafted design system. Every visual element is intentional:</div>
+  <div class="field-list" style="margin-top:16px;">
+    <div class="field-row"><div class="field-key">Color system</div><div class="field-val">5-level dark background scale (--ink → --ink4), volt-green as the primary accent, cyan for info, amber for warnings/active states, green for success, red for errors, purple for the guide/docs. All defined as CSS variables on <code>:root</code>.</div></div>
+    <div class="field-row"><div class="field-key">Typography</div><div class="field-val">3 fonts: <strong>Unbounded</strong> (900-weight display font for all headings, badges, and the build button), <strong>DM Mono</strong> (monospace for all code, labels, metadata, and terminal), <strong>Syne</strong> (semi-bold sans-serif for body text and step descriptions).</div></div>
+    <div class="field-row"><div class="field-key">Background effects</div><div class="field-val">Two fixed pseudo-elements on <code>body</code>: a <code>::before</code> with three radial gradient blobs (volt, cyan, purple) and a <code>::after</code> with a 56px repeating grid of 1px volt-faint lines — giving depth without distraction.</div></div>
+    <div class="field-row"><div class="field-key">Modals</div><div class="field-val">All 6 modals are full-viewport overlays with <code>backdrop-filter: blur(8px)</code> and 88% opacity dark background. They open/close with opacity + transform transitions (translateY + scale spring effect using cubic-bezier). Clicking outside the modal or pressing Escape closes it. Each modal has a rainbow accent bar at the top, a close ✕ button, a sticky footer with Cancel and Save buttons.</div></div>
+    <div class="field-row"><div class="field-key">Step card states</div><div class="field-val">Three visual states: <em>default</em> (grey dot, "Click to configure"), <em>complete</em> (green border, green ✓ badge top-right, green dot), <em>active</em> (volt border, amber blinking dot). Cards also lift 2px on hover with an increased shadow.</div></div>
+    <div class="field-row"><div class="field-key">Toggle switches</div><div class="field-val">Pure CSS toggles — a rounded track that turns volt-green when checked, with a white circular thumb that slides right via CSS transform. No JavaScript involved in the visual state, only the HTML <code>checked</code> attribute.</div></div>
+    <div class="field-row"><div class="field-key">Form inputs</div><div class="field-val">All inputs (text, password, number, select, textarea) have a consistent dark background, subtle border, volt glow ring on focus, and red border on validation error. Select dropdowns use a custom SVG chevron arrow via background-image.</div></div>
+    <div class="field-row"><div class="field-key">Drag-and-drop zones</div><div class="field-val">Dashed-border upload areas that turn volt-green and apply a faint background tint when a file is dragged over them. Files that are successfully added appear as removable pill badges below the zone with ✕ close buttons.</div></div>
+    <div class="field-row"><div class="field-key">Inline guides</div><div class="field-val">The "ℹ guide" buttons next to field labels are cyan bordered pills. Clicking one toggles a cyan help text div below the field (show/hide). Each field in Modals 1–4 has its own inline guide with specific, actionable advice.</div></div>
+    <div class="field-row"><div class="field-key">Responsive layout</div><div class="field-val">At 560px and below: the 2-column step grid collapses to 1 column, grid2/grid3 form layouts become single column, the language selector grid becomes 2 columns, and modal padding reduces. The overall container max-width is 760px with 20px side padding.</div></div>
+  </div>
+</div>
+</div>
+
+</div><!-- end .page -->
+
+<!-- ══════════════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════════════ -->
+<div class="final-cta reveal">
+  <div class="cta-glow"></div>
+  <div class="cta-eyebrow">✦ Ready to build your APK?</div>
+  <div class="cta-h">Try it now —<br><em>it's free.</em></div>
+  <div class="cta-sub">No installs. No signups. No cost.<br>Just open the app, fill in 4 fields, and click build.</div>
+  <a href="https://katzai.github.io/KATZ-APK-MAKER-/" class="cta-btn" target="_blank">
+    <span>⚡</span> TRY KATZ APK MAKER FOR FREE
+  </a>
+  <div class="cta-footnote"><span>✓</span> Free GitHub account required &nbsp;·&nbsp; <span>✓</span> 2,000 build minutes/month free &nbsp;·&nbsp; <span>✓</span> No KATZ account needed</div>
+</div>
+
+<script>
+// Tabs
+function switchTab(id, el) {
+  document.querySelectorAll('.gtab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.gpanel').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('tab-' + id).classList.add('on');
+}
+// Scroll reveal — deferred so it doesn't block initial paint
+requestAnimationFrame(() => {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+});
+</script>
+</body>
+</html>
